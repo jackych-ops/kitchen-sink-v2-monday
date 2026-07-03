@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Button } from "@vibe/core";
 import { useApi } from "@/hooks/useApi";
 import { ExampleShell } from "@/components/ExampleShell";
+import { ItemSelect } from "@/components/ItemSelect";
+import { useBoardData } from "@/context/BoardDataContext";
 
 const MUTATION = `mutation UpdateColumn($boardId: ID!, $itemId: ID!, $columnValues: JSON!) {
   change_multiple_column_values(
@@ -67,8 +69,9 @@ type UpdateResult = {
 
 export function UpdateColumn() {
   const { data, isLoading, error, execute } = useApi<UpdateResult>();
-  const [boardId, setBoardId] = useState("");
+  const { boardId: contextBoardId } = useBoardData();
   const [itemId, setItemId] = useState("");
+  const boardId = contextBoardId ?? "";
   const [columnValuesStr, setColumnValuesStr] = useState(
     JSON.stringify({ status: { label: "Done" }, text: "Updated by Kitchen Sink" }, null, 2)
   );
@@ -102,31 +105,20 @@ export function UpdateColumn() {
   return (
     <ExampleShell
       title="Update Column Values"
-      description="change_multiple_column_values lets you update one or more columns on an item in a single mutation. The JSON shape for each column type is different — see the code tab for the full reference."
+      description="Updates one or more column values on an item. You can change as many columns as you want in a single call. The JSON shape is different for every column type. Check the code tab for the most common ones."
       docUrl="https://developer.monday.com/api-reference/reference/columns#change-multiple-column-values"
       codeSnippet={CODE}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 14, maxWidth: 480 }}>
+        {boardId && (
+          <div style={{ fontSize: 12, color: "var(--secondary-text-color)" }}>
+            Board: <strong>{boardId}</strong> (from context)
+          </div>
+        )}
         <div className="field-row">
           <div className="field-group">
-            <div className="field-label">Board ID</div>
-            <input
-              type="number"
-              placeholder="Board ID"
-              value={boardId}
-              onChange={(e) => setBoardId(e.target.value)}
-              style={{ ...inputStyle, width: 160 }}
-            />
-          </div>
-          <div className="field-group">
             <div className="field-label">Item ID</div>
-            <input
-              type="number"
-              placeholder="Item ID"
-              value={itemId}
-              onChange={(e) => setItemId(e.target.value)}
-              style={{ ...inputStyle, width: 160 }}
-            />
+            <ItemSelect value={itemId} onChange={setItemId} />
           </div>
         </div>
 

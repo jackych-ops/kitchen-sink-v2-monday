@@ -11,6 +11,6 @@ export default defineConfig({
   },
   server: {
     port: 8301,
-    https: false,
+    allowedHosts: ["04bbfe077230.apps-tunnel.monday.app"],
   },
 });

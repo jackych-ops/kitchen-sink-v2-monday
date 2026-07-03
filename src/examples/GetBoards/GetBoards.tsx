@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@vibe/core";
 import { useApi } from "@/hooks/useApi";
 import { ExampleShell } from "@/components/ExampleShell";
+import { ResultBox } from "@/components/ResultBox";
 import type { Board } from "@/types/monday";
 
 const QUERY = `query GetBoards($limit: Int!, $page: Int!) {
@@ -44,7 +45,7 @@ const CODE = `const QUERY = \`
 const res = await monday.api(QUERY, {
   variables: { limit: 10, page: 1 },
 });
-// res.data.boards — array of Board objects`;
+// res.data.boards: array of Board objects`;
 
 export function GetBoards() {
   const { data, isLoading, error, execute } = useApi<{ boards: Board[] }>();
@@ -58,7 +59,7 @@ export function GetBoards() {
   return (
     <ExampleShell
       title="Get Boards"
-      description="Query the boards accessible to the current user. Supports pagination, filtering by kind/state, and fetching nested data like columns and workspace details in a single request — thanks to GraphQL."
+      description="Fetches boards the current user can access. You can filter by kind and state and control the sort order. Because this is GraphQL, you can request nested data like columns and workspace in the same query rather than making separate calls for each."
       docUrl="https://developer.monday.com/api-reference/reference/boards"
       codeSnippet={CODE}
     >
@@ -95,10 +96,7 @@ export function GetBoards() {
         {error && <div className="error-box">{error}</div>}
 
         {data?.boards && (
-          <>
-            <div className="result-label">{data.boards.length} boards returned</div>
-            <div className="result-box">{JSON.stringify(data.boards, null, 2)}</div>
-          </>
+          <ResultBox label={`${data.boards.length} boards returned`} data={data.boards} />
         )}
       </div>
     </ExampleShell>

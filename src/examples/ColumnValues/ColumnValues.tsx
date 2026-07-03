@@ -32,7 +32,7 @@ const QUERY = `query GetColumnValues($boardId: ID!) {
 }`;
 
 const CODE = `// column_values supports inline fragments to get typed fields
-// for specific column types — no manual JSON parsing needed.
+// for specific column types. No manual JSON parsing needed.
 
 const QUERY = \`
   query ($boardId: ID!) {
@@ -45,7 +45,7 @@ const QUERY = \`
           column_values {
             id
             text    # human-readable string for any type
-            value   # raw JSON string — parse it yourself
+            value   # raw JSON string, parse it yourself
             column { title type }
 
             # Typed fragments give you structured fields:
@@ -82,13 +82,13 @@ export function ColumnValues() {
   return (
     <ExampleShell
       title="Column Values"
-      description="Column values are returned as a union type in GraphQL — each column type has its own typed fields. Use inline fragments (...on StatusValue) to get structured data instead of parsing raw JSON strings."
+      description="Every column type returns its value differently. The text field always gives you a readable string safe to display. The value field is raw JSON you'd need to parse yourself. If you want structured data without parsing, use inline fragments like ...on StatusValue to get the typed fields directly."
       docUrl="https://developer.monday.com/api-reference/reference/column-values-v2"
       codeSnippet={CODE}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <div className="info-callout">
-          The <strong>text</strong> field is always safe — it returns a human-readable string for any column type. Use <strong>value</strong> (raw JSON) or typed fragments when you need structured data.
+          The <strong>text</strong> field always returns a readable string, regardless of column type. Use <strong>value</strong> or typed fragments only when you need to work with the actual data structure.
         </div>
 
         <div className="field-row">

@@ -3,6 +3,7 @@ import { Button } from "@vibe/core";
 import { useApi } from "@/hooks/useApi";
 import { useMondayContext } from "@/hooks/useMondayContext";
 import { ExampleShell } from "@/components/ExampleShell";
+import { GroupSelect } from "@/components/GroupSelect";
 
 const MUTATION = `mutation CreateItem(
   $boardId: ID!
@@ -68,14 +69,14 @@ type CreateResult = { create_item: { id: string; name: string; url: string; crea
 export function CreateItem() {
   const { context } = useMondayContext();
   const { data, isLoading, error, execute } = useApi<CreateResult>();
-  const [boardId, setBoardId] = useState("");
+  const [groupId, setGroupId] = useState("");
   const [itemName, setItemName] = useState("New item from Kitchen Sink");
   const [columnValuesStr, setColumnValuesStr] = useState(
     JSON.stringify({ status: { label: "In Progress" } }, null, 2)
   );
   const [jsonError, setJsonError] = useState<string | null>(null);
 
-  const effectiveBoardId = boardId || String(context.boardId ?? "");
+  const effectiveBoardId = String(context.boardId ?? "");
 
   const handleCreate = () => {
     setJsonError(null);
@@ -88,6 +89,7 @@ export function CreateItem() {
     }
     execute(MUTATION, {
       boardId: effectiveBoardId,
+      groupId: groupId || undefined,
       itemName,
       columnValues: JSON.stringify(parsed),
     });
@@ -106,20 +108,20 @@ export function CreateItem() {
   return (
     <ExampleShell
       title="Create Item"
-      description="The create_item mutation creates a new item on a board. Column values are passed as a JSON string — a map of column IDs to their typed values. Use create_labels_if_missing: true to auto-create status labels without pre-configuring them."
+      description="Creates an item on a board. Column values are passed as a JSON string where each key is a column ID and the value shape depends on the column type. Add create_labels_if_missing: true if you're setting status values that might not already exist in the board's label configuration."
       docUrl="https://developer.monday.com/api-reference/reference/items#create-an-item"
       codeSnippet={CODE}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 14, maxWidth: 480 }}>
+        {effectiveBoardId && (
+          <div style={{ fontSize: 12, color: "var(--secondary-text-color)" }}>
+            Board: <strong>{effectiveBoardId}</strong> (from context)
+          </div>
+        )}
+
         <div className="field-group">
-          <div className="field-label">Board ID</div>
-          <input
-            type="number"
-            placeholder={effectiveBoardId || "auto from context"}
-            value={boardId}
-            onChange={(e) => setBoardId(e.target.value)}
-            style={{ ...inputStyle, width: 200 }}
-          />
+          <div className="field-label">Group (optional)</div>
+          <GroupSelect value={groupId} onChange={setGroupId} />
         </div>
 
         <div className="field-group">

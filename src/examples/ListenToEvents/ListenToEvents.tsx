@@ -9,15 +9,15 @@ const monday = mondaySdk();
 // Listen to user interactions on the board
 monday.listen("events", (res) => {
   const event = res.data;
-  // event.type — the action type, e.g. "change_column_value"
-  // event.data — payload specific to that event type
+  // event.type: the action type, e.g. "change_column_value"
+  // event.data: payload specific to that event type
 
   // Common event types from the board:
-  // "change_column_value"   — user edits a cell
-  // "change_multiple_column_values" — bulk edit
-  // "create_item"           — new item added
-  // "delete_item"           — item deleted
-  // "move_item"             — item moved between groups
+  // "change_column_value"           user edits a cell
+  // "change_multiple_column_values" bulk edit
+  // "create_item"                   new item added
+  // "delete_item"                   item deleted
+  // "move_item"                     item moved between groups
 });`;
 
 type EventEntry = {
@@ -56,13 +56,13 @@ export function ListenToEvents() {
   return (
     <ExampleShell
       title="Listen to Events"
-      description="monday.listen('events') gives your app a real-time stream of user actions on the board — column edits, new items, deletions, moves. This is the SDK layer for in-app reactivity (not the same as webhooks, which fire server-side)."
+      description="monday.listen('events') streams board interactions to your app in real time. User edits a cell, creates an item, moves a row and your app hears about it immediately. This is SDK-based, so it only fires while your app is open. It has nothing to do with webhooks, which run on a server regardless of whether your app is open."
       docUrl="https://developer.monday.com/apps/docs/mondaylisten#events"
       codeSnippet={CODE}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <div className="info-callout">
-          Start listening, then make changes on your board — edit a cell, create an item, move a row. Events will appear here in real time.
+          Start listening, then make changes on your board. Edit a cell, create an item, move a row. Events show up here as they happen.
         </div>
 
         <div className="field-row">

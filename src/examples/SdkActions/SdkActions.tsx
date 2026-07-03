@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@vibe/core";
 import monday from "@/services/monday";
 import { ExampleShell } from "@/components/ExampleShell";
+import { ItemSelect } from "@/components/ItemSelect";
 
 const CODE = `import mondaySdk from "monday-sdk-js";
 const monday = mondaySdk();
@@ -77,7 +78,7 @@ export function SdkActions() {
   return (
     <ExampleShell
       title="SDK Actions"
-      description="monday.execute() lets your app trigger native monday.com UI — toasts, confirmation dialogs, item cards, and modals. These feel native to the user because they render inside monday's own UI layer, not inside your iframe."
+      description="monday.execute() triggers UI that lives outside your iframe, inside the monday.com shell itself. Toasts, confirm dialogs, item cards. They look and feel like built-in monday features because they are. Your app just tells monday to open them."
       docUrl="https://developer.monday.com/apps/docs/mondayexecute"
       codeSnippet={CODE}
     >
@@ -106,21 +107,7 @@ export function SdkActions() {
         <div>
           <div className="result-label">Open item card</div>
           <div className="field-row" style={{ marginBottom: 0 }}>
-            <input
-              type="number"
-              placeholder="Item ID"
-              value={itemId}
-              onChange={(e) => setItemId(e.target.value)}
-              style={{
-                padding: "6px 10px",
-                border: "1px solid var(--border-color)",
-                borderRadius: 4,
-                background: "var(--primary-background-color)",
-                color: "var(--primary-text-color)",
-                fontSize: 13,
-                width: 160,
-              }}
-            />
+            <ItemSelect value={itemId} onChange={setItemId} />
             <Button onClick={openItemCard} kind="secondary" size="small" disabled={!itemId}>
               Open item card
             </Button>

@@ -12,6 +12,14 @@ type Props = {
 
 export function ExampleShell({ title, description, docUrl, codeSnippet, children }: Props) {
   const [tab, setTab] = useState<"live" | "code">("live");
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(codeSnippet).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
 
   return (
     <div>
@@ -20,7 +28,7 @@ export function ExampleShell({ title, description, docUrl, codeSnippet, children
         <p className="example-description">{description}</p>
         {docUrl && (
           <a className="example-doc-link" href={docUrl} target="_blank" rel="noreferrer">
-            API Reference →
+            API Reference ↗
           </a>
         )}
       </div>
@@ -39,6 +47,17 @@ export function ExampleShell({ title, description, docUrl, codeSnippet, children
           >
             Code
           </button>
+
+          {tab === "code" && (
+            <div className="example-tab-actions">
+              <button
+                className={`copy-btn ${copied ? "copied" : ""}`}
+                onClick={handleCopy}
+              >
+                {copied ? "✓ Copied" : "Copy"}
+              </button>
+            </div>
+          )}
         </div>
 
         {tab === "live" ? (
@@ -48,7 +67,9 @@ export function ExampleShell({ title, description, docUrl, codeSnippet, children
             <SyntaxHighlighter
               language="typescript"
               style={atomOneDark}
-              customStyle={{ margin: 0, borderRadius: 0, fontSize: 13 }}
+              customStyle={{ margin: 0, borderRadius: 0, fontSize: 12.5, lineHeight: 1.65, padding: "20px 24px" }}
+              showLineNumbers
+              lineNumberStyle={{ color: "#555", minWidth: "2.5em" }}
             >
               {codeSnippet}
             </SyntaxHighlighter>

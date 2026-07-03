@@ -22,7 +22,7 @@ const QUERY = `query GetItems($boardId: ID!, $limit: Int!, $cursor: String) {
   }
 }`;
 
-const CODE = `// items_page uses cursor-based pagination — not offset.
+const CODE = `// items_page uses cursor-based pagination, not offset.
 // Save the cursor from each response and pass it to the next call.
 
 const QUERY = \`
@@ -44,13 +44,13 @@ const QUERY = \`
   }
 \`;
 
-// First page — no cursor
+// First page (no cursor)
 const res = await monday.api(QUERY, {
   variables: { boardId: 1234567890, limit: 25, cursor: null },
 });
 const { cursor, items } = res.data.boards[0].items_page;
 
-// Next page — pass cursor
+// Next page (pass cursor)
 const nextRes = await monday.api(QUERY, {
   variables: { boardId: 1234567890, limit: 25, cursor },
 });`;
@@ -86,7 +86,7 @@ export function GetItems() {
   return (
     <ExampleShell
       title="Get Items"
-      description="Fetch items from a board using cursor-based pagination via items_page. Unlike offset pagination, cursors are stable — adding or deleting items mid-pagination won't cause skips or duplicates."
+      description="items_page uses cursor-based pagination. Each response includes a cursor you pass into the next call to get the next batch. Unlike offset pagination, cursors stay stable if items are added or deleted while you're paginating, so you won't get skipped or duplicated results."
       docUrl="https://developer.monday.com/api-reference/reference/items-page"
       codeSnippet={CODE}
     >
@@ -135,7 +135,7 @@ export function GetItems() {
         {allItems.length > 0 && (
           <>
             <div className="result-label">
-              {allItems.length} items loaded{hasMore ? " — more available" : " — end of results"}
+              {allItems.length} items loaded{hasMore ? ", more available" : " (end of results)"}
             </div>
             <div className="result-box">{JSON.stringify(allItems, null, 2)}</div>
           </>

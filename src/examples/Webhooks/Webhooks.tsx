@@ -39,9 +39,9 @@ const LIST_QUERY = `query ListWebhooks($boardId: ID!) {
 }`;
 
 const CODE = `// Webhooks fire a POST to your URL when events happen on a board.
-// Each webhook is scoped to one board + one event type.
-// monday.com signs each request with a "Authorization" header
-// containing a shared secret — always verify it.
+// Each webhook is scoped to one board and one event type.
+// monday signs each request with an Authorization header
+// containing a shared secret. Always verify it.
 
 // 1. Create a webhook
 const res = await monday.api(\`
@@ -156,7 +156,7 @@ export function Webhooks() {
   return (
     <ExampleShell
       title="Webhook Setup"
-      description="Webhooks let monday.com push events to an external URL the moment something happens on a board — no polling needed. Here you can create, list, and delete webhooks. Use Make (make.com) as your webhook receiver to inspect payloads instantly with no server setup."
+      description="Webhooks let monday.com push events to your URL the moment something happens on a board. No polling. Here you can create, list, and delete webhooks. Use Make (make.com) as your receiver to inspect payloads live with no server setup required."
       docUrl="https://developer.monday.com/api-reference/reference/webhooks"
       codeSnippet={CODE}
     >
@@ -166,7 +166,7 @@ export function Webhooks() {
         <div>
           <div className="result-label" style={{ marginBottom: 10 }}>How webhooks work</div>
           <div className="info-callout" style={{ marginBottom: 0 }}>
-            <strong>monday.com → your URL.</strong> When a subscribed event fires, monday POSTs a JSON payload to your endpoint. The request includes an <code>Authorization</code> header with a signing secret — verify it to confirm the request is genuine.
+            <strong>monday.com → your URL.</strong> When a subscribed event fires, monday POSTs a JSON payload to your endpoint. The request includes an <code>Authorization</code> header with a signing secret. Verify it to confirm the request is genuine.
             <br /><br />
             <strong>Using Make:</strong> Create a "Custom webhook" trigger in Make, copy the generated URL, and paste it below. Make will show you the live payload the moment monday sends it.
             <br /><br />
@@ -241,7 +241,7 @@ export function Webhooks() {
             {createApi.error && <div className="error-box">{createApi.error}</div>}
             {createApi.data?.create_webhook && (
               <div className="success-box">
-                Webhook created — ID: <strong>{createApi.data.create_webhook.id}</strong>, event: <strong>{createApi.data.create_webhook.event}</strong>
+                Webhook created. ID: <strong>{createApi.data.create_webhook.id}</strong>, event: <strong>{createApi.data.create_webhook.event}</strong>
               </div>
             )}
           </div>

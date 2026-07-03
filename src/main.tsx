@@ -4,11 +4,14 @@ import { BrowserRouter } from "react-router-dom";
 import "@vibe/core/tokens";
 import "./index.css";
 import { App } from "./App";
+import { BoardDataProvider } from "./context/BoardDataContext";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <BoardDataProvider>
+        <App />
+      </BoardDataProvider>
     </BrowserRouter>
   </StrictMode>
 );

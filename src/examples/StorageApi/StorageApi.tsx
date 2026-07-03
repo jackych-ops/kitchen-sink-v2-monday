@@ -7,8 +7,8 @@ const CODE = `import mondaySdk from "monday-sdk-js";
 const monday = mondaySdk();
 
 // Scopes:
-// monday.storage.instance  — per app install (shared across all users in that account)
-// monday.storage.app       — global across all installs (use sparingly)
+// monday.storage.instance  per app install (shared across all users in that account)
+// monday.storage.app       global across all installs (use sparingly)
 
 // Write a value
 await monday.storage.instance.setItem("myKey", JSON.stringify({ count: 1 }));
@@ -20,7 +20,7 @@ console.log(data.value); // "{"count":1}"
 // Delete a value
 await monday.storage.instance.deleteItem("myKey");
 
-// Note: values are always strings — serialize/deserialize with JSON.`;
+// Note: values are always strings. Serialize with JSON.stringify, parse with JSON.parse.`;
 
 export function StorageApi() {
   const [key, setKey] = useState("ks-demo-key");
@@ -73,7 +73,7 @@ export function StorageApi() {
   return (
     <ExampleShell
       title="Storage API"
-      description="monday.storage gives your app a simple key-value store scoped to the app install. Use it to persist user preferences, last-selected values, or small config blobs — no external database needed. Values are always strings."
+      description="monday.storage is a simple key-value store tied to your app install. Good for saving preferences, last-used IDs, small config objects. No database needed. Values are always stored as strings, so serialize with JSON.stringify before writing and parse on read."
       docUrl="https://developer.monday.com/apps/docs/mondaystorage"
       codeSnippet={CODE}
     >

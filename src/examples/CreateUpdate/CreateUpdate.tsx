@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@vibe/core";
 import { useApi } from "@/hooks/useApi";
 import { ExampleShell } from "@/components/ExampleShell";
+import { ItemSelect } from "@/components/ItemSelect";
 
 const MUTATION = `mutation CreateUpdate($itemId: ID!, $body: String!) {
   create_update(item_id: $itemId, body: $body) {
@@ -66,20 +67,14 @@ export function CreateUpdate() {
   return (
     <ExampleShell
       title="Create Update"
-      description="Updates are the comment thread on an item. Post text, basic HTML, or reply to an existing update by passing parent_id. The creator will be the user whose OAuth token the app is using."
+      description="Updates are the comment thread on an item. The body supports basic HTML tags. To reply to an existing update rather than posting a new top-level one, pass parent_id. The creator will be whoever's token your app is using at the time."
       docUrl="https://developer.monday.com/api-reference/reference/updates#create-an-update"
       codeSnippet={CODE}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 14, maxWidth: 480 }}>
         <div className="field-group">
           <div className="field-label">Item ID</div>
-          <input
-            type="number"
-            placeholder="Item ID"
-            value={itemId}
-            onChange={(e) => setItemId(e.target.value)}
-            style={{ ...inputStyle, width: 200 }}
-          />
+          <ItemSelect value={itemId} onChange={setItemId} />
         </div>
 
         <div className="field-group">

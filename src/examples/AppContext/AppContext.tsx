@@ -1,5 +1,6 @@
 import { useMondayContext } from "@/hooks/useMondayContext";
 import { ExampleShell } from "@/components/ExampleShell";
+import { ResultBox } from "@/components/ResultBox";
 
 const CODE = `import mondaySdk from "monday-sdk-js";
 
@@ -29,7 +30,7 @@ export function AppContext() {
   return (
     <ExampleShell
       title="App Context"
-      description="The context object is your app's entry point into the monday.com environment. It tells you which board you're on, who the current user is, the active theme, and how your app is being rendered. Available via monday.get('context') and kept live with monday.listen('context')."
+      description="Context is how your app finds out where it is and who's using it. Which board, which user, what theme, which feature type. Read it once on load with monday.get('context'), then subscribe to changes with monday.listen('context'). Theme switches and board navigation both trigger the listener."
       docUrl="https://developer.monday.com/apps/docs/mondayget#context"
       codeSnippet={CODE}
     >
@@ -38,10 +39,9 @@ export function AppContext() {
       ) : (
         <>
           <div className="info-callout">
-            Context updates automatically when the user changes theme or navigates between boards. The <strong>listen('context')</strong> subscription fires on every change.
+            Context updates when the user changes theme or navigates between boards. The <strong>listen('context')</strong> subscription fires on every change, so you don't need to poll.
           </div>
-          <div className="result-label">Context object</div>
-          <div className="result-box">{JSON.stringify(context, null, 2)}</div>
+          <ResultBox label="Context object" data={context} />
         </>
       )}
     </ExampleShell>
